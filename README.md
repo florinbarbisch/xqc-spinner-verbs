@@ -80,18 +80,24 @@ Restart Claude Code if the new verbs don't show up. To keep the built-in verbs a
 The quotes come from the YouTube auto-captions of 20 videos of xQc coding with AI. A verb made the list if he said it while talking to his agents, not while chatting with viewers.
 
 - 13 verbs are worded as he said them. The other 8 change the ending or a word, such as "lock it in" to "Locking it in".
-- Auto-captions contain mistakes, bleep swear words and don't name the speaker. I listened with a local speech-to-text model only for the two quotes with swear words.
+- Auto-captions contain mistakes, bleep swear words and don't name the speaker. I listened with a local speech-to-text model only for the quotes with swear words.
 - Filler words are trimmed from some quotes.
 
 If a quote or timestamp is wrong, open an issue.
 
 ## About the visuals
 
-The demo is scripted. `tools/play_demo.py` copies the layout, colors and timing of a real Claude Code 2.1.350 session and plays them in a terminal. The demo adds the real quotes under the spinner. Its time, token and agent counts are made up. Your Claude Code shows only the verbs.
+The demo is scripted. `tools/render_demo.py` draws it with the font, colors and timing of a real Claude Code 2.1.350 session. It leaves out parts of the interface to keep the focus on the verbs.
 
-A script draws the overview image. To rebuild it on Windows with `uv`:
+- The first prompt is a line he used on his agents: ["get everybody back to work before I get really mad"](https://www.youtube.com/watch?v=hchAxhGURCY&t=326s).
+- The second prompt shortens ["install or run git, whatever the fuck git is"](https://www.youtube.com/watch?v=XFAKrSj0Ypk&t=1210s).
+- The token counter runs at 285 tokens per second, the reported top speed of Opus 5.5 in fast mode.
+- The real spinner keeps one verb per prompt. The demo changes it every 1.8 seconds.
+
+To rebuild the visuals on Windows with `uv` and `ffmpeg`:
 
 ```bash
+uv run --no-project --with pillow tools/render_demo.py
 uv run --no-project --with pillow tools/render_poster.py
 ```
 
