@@ -85,12 +85,14 @@ The quotes come from the YouTube auto-captions of 20 videos of xQc coding with A
 
 If a quote or timestamp is wrong, open an issue.
 
-## Rebuild the visuals
+## About the visuals
 
-A script draws the demo, and its token and agent counts are made up. To rebuild it on Windows with `uv` and `ffmpeg`:
+The demo is a screen recording of Claude Code 2.1.350. Claude Code picks one verb per prompt, so the clip cuts between prompts to show 12 of the verbs quickly.
+
+A script draws the overview image. To rebuild it on Windows with `uv`:
 
 ```bash
-uv run --no-project --with pillow tools/render_demo.py
+uv run --no-project --with pillow tools/render_poster.py
 ```
 
 This fan project is not affiliated with xQc or Anthropic.
