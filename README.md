@@ -87,10 +87,10 @@ If a quote or timestamp is wrong, open an issue.
 
 ## About the visuals
 
-The demo is scripted. `tools/render_demo.py` draws it with the font, colors and timing of a real Claude Code 2.1.350 session. It leaves out parts of the interface to keep the focus on the verbs.
+The demo is scripted. `tools/render_demo.py` draws it with the layout, colors and timing of a real Claude Code 2.1.350 session, inside a macOS-style window. It leaves out parts of the interface to keep the focus on the verbs.
 
 - The first prompt is a line he used on his agents: ["get everybody back to work before I get really mad"](https://www.youtube.com/watch?v=hchAxhGURCY&t=326s).
-- The second prompt shortens ["install or run git, whatever the fuck git is"](https://www.youtube.com/watch?v=XFAKrSj0Ypk&t=1210s).
+- The second prompt is from another stream: ["install or run git, whatever the fuck git is"](https://www.youtube.com/watch?v=XFAKrSj0Ypk&t=1210s).
 - The token counter runs at 285 tokens per second, the reported top speed of Opus 5.5 in fast mode.
 - The real spinner keeps one verb per prompt. The demo changes it every 1.8 seconds.
 
