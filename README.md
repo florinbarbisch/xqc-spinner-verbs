@@ -73,6 +73,8 @@ Restart Claude Code if the new verbs don't show up. To keep the built-in verbs a
 | **Repopulating the workstations** | "I want you to repopulate the workstations" | [19:52](https://www.youtube.com/watch?v=XFAKrSj0Ypk&t=1192s) | ending changed |
 | **Working overtime** | "I want to see the agents working overtime" | [3:49:02](https://www.youtube.com/watch?v=TX7pBc03TPs&t=13742s) | as said |
 
+![All 21 verbs](assets/verbs.png)
+
 ## How the list was made
 
 The quotes come from the YouTube auto-captions of 20 videos of xQc coding with AI. A verb made the list if he said it while talking to his agents, not while chatting with viewers.
@@ -92,3 +94,7 @@ uv run --no-project --with pillow tools/render_demo.py
 ```
 
 This fan project is not affiliated with xQc or Anthropic.
+
+## License
+
+[MIT](LICENSE). The quotes belong to xQc.
