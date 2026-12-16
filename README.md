@@ -1,0 +1,94 @@
+# xQc spinner verbs for Claude Code
+
+Claude Code shows a random verb while it works. This replaces them with 21 things xQc said while prompting his AI agents on stream. Every verb links to the moment he said it.
+
+![Demo of the spinner cycling through the verbs](assets/demo.gif)
+
+## Install
+
+Paste this into Claude Code:
+
+```text
+Add the spinnerVerbs block from https://raw.githubusercontent.com/florinbarbisch/xqc-spinner-verbs/main/spinner-verbs.json to my ~/.claude/settings.json. Keep all my other settings.
+```
+
+Or copy the block into `~/.claude/settings.json` yourself:
+
+```json
+{
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "Megacooking",
+      "Hypercooking",
+      "Swarming",
+      "Mass swarming",
+      "Mega swarming",
+      "Swarming times 10",
+      "Zerging",
+      "Macrotasking",
+      "Visualizationing",
+      "Token smashing",
+      "Melting water",
+      "Draining the local pond",
+      "Not pinching for pennies",
+      "Locking it in",
+      "Going wild",
+      "Full sending",
+      "Hallucinating",
+      "Hiring more employees",
+      "Stealing their workers",
+      "Repopulating the workstations",
+      "Working overtime"
+    ]
+  }
+}
+```
+
+Restart Claude Code if the new verbs don't show up. To keep the built-in verbs as well, change `"replace"` to `"append"`. To uninstall, delete the block.
+
+## Sources
+
+| Verb | What he said | Timestamp | Wording |
+|---|---|---|---|
+| **Megacooking** | "start mega cooking on some cars" | [6:54](https://www.youtube.com/watch?v=cDvkGrQkSs4&t=414s) | as said |
+| **Hypercooking** | "hyper cook this, swarm this" | [41:16](https://www.youtube.com/watch?v=TX7pBc03TPs&t=2476s) | ending changed |
+| **Swarming** | "we want more swarming" | [28:50](https://www.youtube.com/watch?v=70QWf607Aig&t=1730s) | as said |
+| **Mass swarming** | "start mass swarming other chats" | [6:46](https://www.youtube.com/watch?v=cDvkGrQkSs4&t=406s) | as said |
+| **Mega swarming** | "I need you to start mega swarming" | [46:38](https://www.youtube.com/watch?v=qWOUpSXS63Y&t=2798s) | as said |
+| **Swarming times 10** | "you are doing uh swarming times 10" | [13:51](https://www.youtube.com/watch?v=sK_0avt6bOQ&t=831s) | as said |
+| **Zerging** | "I want to work with zerging" | [13:44](https://www.youtube.com/watch?v=sK_0avt6bOQ&t=824s) | as said |
+| **Macrotasking** | "open up a bunch of sub agents and start macrotasking" | [6:17](https://www.youtube.com/watch?v=cDvkGrQkSs4&t=377s) | as said |
+| **Visualizationing** | "work on visualizationing our work" | [28:49](https://www.youtube.com/watch?v=6PB11HC_pzA&t=1729s) | as said |
+| **Token smashing** | "I mean business on token smashing" | [14:06](https://www.youtube.com/watch?v=sK_0avt6bOQ&t=846s) | as said |
+| **Melting water** | "you're melting water as we speak" | [29:01](https://www.youtube.com/watch?v=6PB11HC_pzA&t=1741s) | as said |
+| **Draining the local pond** | "we're draining the local pond" | [2:39](https://www.youtube.com/watch?v=cDvkGrQkSs4&t=159s) | as said |
+| **Not pinching for pennies** | "I'm not [bleep] pinching for pennies on my tokens" | [8:07](https://www.youtube.com/watch?v=cDvkGrQkSs4&t=487s) | as said |
+| **Locking it in** | "you need to lock it in" | [29:02](https://www.youtube.com/watch?v=70QWf607Aig&t=1742s) | ending changed |
+| **Going wild** | "go wild on all concepts" | [23:32](https://www.youtube.com/watch?v=70QWf607Aig&t=1412s) | ending changed |
+| **Full sending** | "just full send, swarm" | [7:36:56](https://www.youtube.com/watch?v=9Ua34HrWjXc&t=27416s) | ending changed |
+| **Hallucinating** | "hallucinate, and have some fun for once" | [7:36:59](https://www.youtube.com/watch?v=9Ua34HrWjXc&t=27419s) | ending changed |
+| **Hiring more employees** | "start importing and hiring more employees from Astra" | [50:06](https://www.youtube.com/watch?v=qWOUpSXS63Y&t=3006s) | as said |
+| **Stealing their workers** | "go to Astra, steal their workers" | [50:13](https://www.youtube.com/watch?v=qWOUpSXS63Y&t=3013s) | ending changed |
+| **Repopulating the workstations** | "I want you to repopulate the workstations" | [19:52](https://www.youtube.com/watch?v=XFAKrSj0Ypk&t=1192s) | ending changed |
+| **Working overtime** | "I want to see the agents working overtime" | [3:49:02](https://www.youtube.com/watch?v=TX7pBc03TPs&t=13742s) | as said |
+
+## How the list was made
+
+The quotes come from the YouTube auto-captions of 20 videos of xQc coding with AI. A verb made the list if he said it while talking to his agents, not while chatting with viewers.
+
+- 14 verbs are worded as he said them. The other 7 are commands with the ending changed, such as "lock it in" to "Locking it in".
+- Auto-captions contain mistakes and don't name the speaker. I checked the quotes against the captions only and did not listen to the audio.
+- Filler words are trimmed from some quotes.
+
+If a quote or timestamp is wrong, open an issue.
+
+## Rebuild the visuals
+
+A script draws the demo, and its token and agent counts are made up. To rebuild it on Windows with `uv` and `ffmpeg`:
+
+```bash
+uv run --no-project --with pillow tools/render_demo.py
+```
+
+This fan project is not affiliated with xQc or Anthropic.
