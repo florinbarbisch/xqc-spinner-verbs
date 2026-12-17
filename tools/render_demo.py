@@ -35,8 +35,10 @@ PROMPT1 = "GET EVERYBODY BACK TO WORK BEFORE I GET REALLY MAD"
 PROMPT2 = "INSTALL OR RUN GIT, WHATEVER THE FUCK GIT IS"
 VERBS = ["Megacooking", "Swarming that bitch", "Stealing their workers", "Not pinching for pennies", "Hallucinating",
          "Token smashing", "Melting water", "Visualizationing", "Draining the local pond"]
-START, HOLD = 0.8, 1.8
-TALK, SEND2 = START + 2 * HOLD + 0.5, START + 3 * HOLD
+TALK1, RATE1 = 0.3, 0.18  # slow enough to read along, so nobody is still reading when the verbs start
+START, HOLD = TALK1 + RATE1 * len(PROMPT1.split()) + 0.6, 1.8
+RATE2 = 0.12
+TALK2, SEND2 = START + 2 * HOLD + 0.3, START + 3 * HOLD
 END = START + len(VERBS) * HOLD
 
 
@@ -99,7 +101,7 @@ def short(n):
     return f"{n / 1000:.1f}k" if n >= 1000 else str(int(n))
 
 
-def spoken(text, t, rate=0.07):
+def spoken(text, t, rate):
     words = text.split(" ")
     return " ".join(words[:max(0, int(t / rate))])
 
@@ -112,14 +114,14 @@ def frame(t):
     typed, blink = "", t % 1.06 < .53
     working = t >= START
     if not working:
-        typed = PROMPT1
+        typed = spoken(PROMPT1, t - TALK1, RATE1)
     else:
         rows = 1 if t < SEND2 else 3
         bar(d, 7 - rows, PROMPT1)
         if t >= SEND2:
             bar(d, 6, PROMPT2, GRAY if t < SEND2 + 1 else TEXT)  # gray while queued, as in the real app
-        if TALK <= t < SEND2:
-            typed = spoken(PROMPT2, t - TALK)
+        if TALK2 <= t < SEND2:
+            typed = spoken(PROMPT2, t - TALK2, RATE2)
         i = min(len(VERBS) - 1, int((t - START) / HOLD))
         label = VERBS[i] + "…"
         put(d, 8, 0, GLYPHS[tick % len(GLYPHS)], ORANGE)
