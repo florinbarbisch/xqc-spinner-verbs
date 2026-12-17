@@ -12,21 +12,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 FONTS = Path("C:/Windows/Fonts")
 W, H, FPS, SS = 1920, 1080, 30, 2
-COLS, ROWS = 54, 14
-CW = 30 * SS
-CH = CW * 2
-WIN_W, BAR_H, PAD = (COLS + 3) * CW, 74 * SS, 26 * SS
-WIN_H = BAR_H + ROWS * CH + PAD
-WX, WY = (W * SS - WIN_W) / 2, (H * SS - WIN_H) / 2
-X0, Y0 = WX + CW * 1.5, WY + BAR_H
 BG, TEXT, GRAY, ORANGE, SHINE, RULE, BAR, YELLOW = (
     "#141312", "#ffffff", "#a8a8a8", "#d77757", "#eb9f7f", "#888888", "#323232", "#ffc107")
-FONT = ImageFont.truetype(str(FONTS / "CascadiaMono.ttf"), CW / 0.5859375)
-SYMBOL = ImageFont.truetype(str(FONTS / "seguisym.ttf"), CW / 0.5859375 * 0.92)
-BASE = CH * 0.76
-TITLE = ImageFont.truetype(str(FONTS / "seguisb.ttf"), 25 * SS)
-BOLD = ImageFont.truetype(str(FONTS / "CascadiaMono.ttf"), CW / 0.5859375)
-BOLD.set_variation_by_axes([700])
 LOGO = [" ▐▛███▛█", "▝▜██████▀", " ▝▝   ▝▝"]
 QUADRANTS = {"█": "abcd", "▐": "bd", "▛": "abc", "▜": "abd", "▝": "b", "▀": "ab"}
 TICK, GLYPHS = 0.112, "··✢*✶✻✽✽✻✶*✢"
@@ -42,8 +29,22 @@ TALK2, SEND2 = START + 2 * HOLD + 0.3, START + 3 * HOLD
 END = START + len(VERBS) * HOLD
 
 
-def backdrop():
-    """The parts that never change: wallpaper, window and Claude Code header."""
+def layout(cols, rows, cell):
+    """Set the window size in character cells. render_poster.py uses this too."""
+    global COLS, CW, CH, WIN_W, WIN_H, WX, WY, X0, Y0, U, FONT, SYMBOL, BOLD, TITLE, BASE
+    COLS, CW, CH, U = cols, cell * SS, cell * 2 * SS, cell * SS / 30
+    WIN_W, WIN_H = (cols + 3) * CW, 100 * U + rows * CH
+    WX, WY = (W * SS - WIN_W) / 2, (H * SS - WIN_H) / 2
+    X0, Y0, BASE = WX + CW * 1.5, WY + 74 * U, CH * 0.76
+    FONT = ImageFont.truetype(str(FONTS / "CascadiaMono.ttf"), CW / 0.5859375)
+    SYMBOL = ImageFont.truetype(str(FONTS / "seguisym.ttf"), CW / 0.5859375 * 0.92)
+    TITLE = ImageFont.truetype(str(FONTS / "seguisb.ttf"), 25 * U)
+    BOLD = ImageFont.truetype(str(FONTS / "CascadiaMono.ttf"), CW / 0.5859375)
+    BOLD.set_variation_by_axes([700])
+
+
+def backdrop(name, version, plan):
+    """The parts that never change: wallpaper, window and header."""
     glow = Image.new("RGB", (W // 8, H // 8), "#1b1210")
     d = ImageDraw.Draw(glow)
     d.ellipse((-60, -70, 130, 90), fill="#a3553b")
@@ -58,20 +59,20 @@ def backdrop():
     shadow = shadow.filter(ImageFilter.GaussianBlur(12)).resize(im.size, Image.BICUBIC)
     im.paste(Image.new("RGB", im.size, "#000000"), (0, 0), shadow)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((WX, WY, WX + WIN_W, WY + WIN_H), 20 * SS, fill=BG, outline="#4a4542", width=SS)
+    d.rounded_rectangle((WX, WY, WX + WIN_W, WY + WIN_H), 20 * U, fill=BG, outline="#4a4542", width=round(U))
     for i, color in enumerate(("#ff5f57", "#febc2e", "#28c840")):
-        x, y, r = WX + (34 + i * 32) * SS, WY + 31 * SS, 9.5 * SS
+        x, y, r = WX + (34 + i * 32) * U, WY + 31 * U, 9.5 * U
         d.ellipse((x - r, y - r, x + r, y + r), fill=color)
-    d.text((WX + WIN_W / 2, WY + 31 * SS), "claude", font=TITLE, fill="#9b9692", anchor="mm")
+    d.text((WX + WIN_W / 2, WY + 31 * U), "claude", font=TITLE, fill="#9b9692", anchor="mm")
     for row, line in enumerate(LOGO):
         for col, ch in enumerate(line):
             for q in QUADRANTS.get(ch, ""):
                 x = X0 + col * CW + (q in "bd") * CW / 2
                 y = Y0 + (row + .1) * CH + (q in "cd") * CH / 2
                 d.rectangle((x, y, x + CW / 2 - 1, y + CH / 2 - 1), fill=ORANGE)
-    d.text((X0 + 11 * CW, Y0 + .35 * CH + BASE), "Claude Code", font=BOLD, fill=TEXT, anchor="ls")
-    put(d, .35, 23, "v2.1.350", GRAY)
-    put(d, 1.35, 11, "Opus 5.5 · Claude Max", GRAY)
+    d.text((X0 + 11 * CW, Y0 + .35 * CH + BASE), name, font=BOLD, fill=TEXT, anchor="ls")
+    put(d, .35, 12 + len(name), version, GRAY)
+    put(d, 1.35, 11, plan, GRAY)
     return im
 
 
@@ -146,9 +147,9 @@ def frame(t):
     return im.resize((W, H), Image.LANCZOS)
 
 
-BACKDROP = backdrop()
-
 if __name__ == "__main__":
+    layout(54, 14, 30)
+    BACKDROP = backdrop("Claude Code", "v2.1.350", "Opus 5.5 · Claude Max")
     if len(sys.argv) > 1:
         for s in sys.argv[2:]:
             frame(float(s)).save(f"{sys.argv[1]}_{s}.png")
